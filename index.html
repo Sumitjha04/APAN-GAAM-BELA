@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Visit Bela Village - places to visit, map, shopkeepers help, and guide registration." />
+    <title>Bela Village - Visitor Guide</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#places">Skip to content</a>
+
+    <header class="header">
+      <div class="container header__inner">
+        <a class="brand" href="#home" aria-label="Bela Village">
+          <span class="brand__mark" aria-hidden="true">🗺️</span>
+          <span class="brand__text">
+            <span class="brand__name" data-i18n="brand_name">Bela Village</span>
+            <span class="brand__tag" data-i18n="brand_tag">Visitor Guide</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Main navigation">
+          <a class="nav__link" href="#places" data-i18n="nav_places">Places</a>
+          <a class="nav__link" href="#map" data-i18n="nav_map">Map</a>
+          <a class="nav__link" href="#shopkeepers" data-i18n="nav_shopkeepers">Shopkeepers</a>
+          <a class="nav__link" href="#guide" data-i18n="nav_guide">Register Guide</a>
+          <a class="nav__link" href="#upload-photos" data-i18n="nav_upload_photos">Upload Photos</a>
+        </nav>
+
+        <div class="lang">
+          <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang__btn" data-lang="hi" aria-pressed="false">हिं</button>
+        </div>
+
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="menu-btn__bar"></span>
+          <span class="menu-btn__bar"></span>
+          <span class="menu-btn__bar"></span>
+        </button>
+      </div>
+
+      <div class="mobile-nav" hidden>
+        <a class="mobile-nav__link" href="#places" data-i18n="nav_places">Places</a>
+        <a class="mobile-nav__link" href="#map" data-i18n="nav_map">Map</a>
+        <a class="mobile-nav__link" href="#shopkeepers" data-i18n="nav_shopkeepers">Shopkeepers</a>
+        <a class="mobile-nav__link" href="#guide" data-i18n="nav_guide">Register Guide</a>
+        <a class="mobile-nav__link" href="#upload-photos" data-i18n="nav_upload_photos">Upload Photos</a>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="container hero__inner">
+          <div class="hero__copy reveal" data-reveal="up">
+            <p class="hero__kicker" data-i18n="hero_kicker">Tourist-friendly places in your village</p>
+            <h1 class="hero__title" data-i18n="hero_title">Welcome to Bela</h1>
+            <p class="hero__subtitle" data-i18n="hero_subtitle">
+              Explore temples, sacred spots, and water places with an interactive map.
+            </p>
+
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#places" data-i18n="hero_cta_places">Explore Places</a>
+              <a class="btn btn--ghost" href="#map" data-i18n="hero_cta_map">View Map</a>
+            </div>
+
+            <div class="hero__stats">
+              <div class="stat reveal" data-reveal="up">
+                <div class="stat__num" id="stat-places" data-countup="5">5</div>
+                <div class="stat__label" data-i18n="stat_places">Places to visit</div>
+              </div>
+              <div class="stat reveal" data-reveal="up">
+                <div class="stat__num" id="stat-languages" data-countup="2">2</div>
+                <div class="stat__label" data-i18n="stat_languages">Languages</div>
+              </div>
+              <div class="stat reveal" data-reveal="up">
+                <div class="stat__num" id="stat-help" data-countup="3">3</div>
+                <div class="stat__label" data-i18n="stat_help">Help points</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__panel reveal" data-reveal="up">
+            <div class="panel">
+              <div class="panel__header">
+                <span class="panel__badge" data-i18n="panel_badge">Fast Planning</span>
+                <span class="panel__muted" data-i18n="panel_muted">English + Hindi</span>
+              </div>
+              <div class="panel__body">
+                <div class="checklist">
+                  <div class="checklist__item">
+                    <span class="check" aria-hidden="true">✓</span>
+                    <span data-i18n="check_places">Places with descriptions</span>
+                  </div>
+                  <div class="checklist__item">
+                    <span class="check" aria-hidden="true">✓</span>
+                    <span data-i18n="check_map">Map markers for each place</span>
+                  </div>
+                  <div class="checklist__item">
+                    <span class="check" aria-hidden="true">✓</span>
+                    <span data-i18n="check_shop">Shopkeepers help section</span>
+                  </div>
+                  <div class="checklist__item">
+                    <span class="check" aria-hidden="true">✓</span>
+                    <span data-i18n="check_guide">Guide registration form</span>
+                  </div>
+                </div>
+
+                <div class="panel__tip">
+                  <span class="tip-dot" aria-hidden="true"></span>
+                  <span data-i18n="panel_tip">
+                    Tip: Update the map coordinates in `data.js` if any marker needs adjusting.
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="floating-icons" aria-hidden="true">
+              <span class="float-icon float-icon--1">🛕</span>
+              <span class="float-icon float-icon--2">🛶</span>
+              <span class="float-icon float-icon--3">🧭</span>
+              <span class="float-icon float-icon--4">🙏</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="places" aria-label="Places to visit">
+        <div class="container">
+          <div class="section-head reveal" data-reveal="up">
+            <h2 class="section-title" data-i18n="places_title">Places to Visit</h2>
+            <p class="section-subtitle" data-i18n="places_subtitle">
+              Pick a place category, search by name, and open the map for directions.
+            </p>
+          </div>
+
+          <div class="filters reveal" data-reveal="up">
+            <div class="filters__left">
+              <div class="chip-row" role="tablist" aria-label="Category filters" id="category-chips"></div>
+            </div>
+            <div class="filters__right">
+              <label class="sr-only" for="place-search" data-i18n="places_search_label">Search places</label>
+              <input id="place-search" class="input" type="search" autocomplete="off" placeholder="Search..." data-i18n-placeholder="places_search_placeholder" />
+            </div>
+          </div>
+
+          <div class="grid grid--places" id="places-grid" aria-live="polite"></div>
+
+          <div class="empty" id="places-empty" hidden>
+            <p data-i18n="places_empty">No places found. Try a different search or category.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--map" id="map" aria-label="Map">
+        <div class="container">
+          <div class="section-head reveal" data-reveal="up">
+            <h2 class="section-title" data-i18n="map_title">Village Map</h2>
+            <p class="section-subtitle" data-i18n="map_subtitle">
+              Tap markers to read details. Coordinates can be edited in `data.js`.
+            </p>
+          </div>
+
+          <div class="map-card reveal" data-reveal="up">
+            <div id="bela-map" class="map"></div>
+            <div class="map-legend" aria-label="Map legend">
+              <div class="legend-row">
+                <span class="legend-dot" aria-hidden="true"></span>
+                <span data-i18n="legend_places">Places</span>
+              </div>
+              <div class="legend-note" data-i18n="legend_note">
+                If map tiles are blocked, you can still browse places and descriptions.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="upload-photos" aria-label="Upload photos for places">
+        <div class="container">
+          <div class="section-head reveal" data-reveal="up">
+            <h2 class="section-title" data-i18n="upload_title">Upload Photos for Places</h2>
+            <p class="section-subtitle" data-i18n="upload_subtitle">
+              You can upload one photo for each place. Photos are saved in this browser only (demo).
+            </p>
+          </div>
+
+          <div class="reveal" data-reveal="up">
+            <p class="section-subtitle" style="margin-top:0;" data-i18n="upload_note_demo">
+              Tip: Upload a clear photo.
+            </p>
+            <div id="upload-grid" class="upload-grid" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="shopkeepers" aria-label="Shopkeepers help">
+        <div class="container">
+          <div class="section-head reveal" data-reveal="up">
+            <h2 class="section-title" data-i18n="shop_title">Shopkeepers & Tourist Help</h2>
+            <p class="section-subtitle" data-i18n="shop_subtitle">
+              Friendly locals can help visitors with basic needs, directions, and local information.
+            </p>
+          </div>
+
+          <div class="callout reveal" data-reveal="up">
+            <div class="callout__icon" aria-hidden="true">🤝</div>
+            <div class="callout__content">
+              <h3 class="callout__title" data-i18n="shop_callout_title">How shopkeepers help tourists</h3>
+              <ul class="callout__list">
+                <li data-i18n="shop_help_1">Local snacks, water, and travel essentials</li>
+                <li data-i18n="shop_help_2">Directions to temples and key spots</li>
+                <li data-i18n="shop_help_3">Guidance for timings and etiquette</li>
+                <li data-i18n="shop_help_4">Recommendations for local experiences</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid grid--shop" id="shopkeepers-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section section--form" id="guide" aria-label="Register as guide">
+        <div class="container">
+          <div class="section-head reveal" data-reveal="up">
+            <h2 class="section-title" data-i18n="guide_title">Register as a Guide</h2>
+            <p class="section-subtitle" data-i18n="guide_subtitle">
+              Fill the form to help tourists. Submissions are saved in your browser (demo mode).
+            </p>
+          </div>
+
+          <div class="form-layout reveal" data-reveal="up">
+            <div class="card">
+              <form id="guide-form" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="g-name" data-i18n="guide_name">Full Name</label>
+                    <input id="g-name" class="input" name="name" type="text" required />
+                    <span class="field__error" data-error-for="name"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="g-phone" data-i18n="guide_phone">Phone</label>
+                    <input id="g-phone" class="input" name="phone" type="tel" inputmode="numeric" required placeholder="e.g. 98xxxxxx" />
+                    <span class="field__error" data-error-for="phone"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="g-email" data-i18n="guide_email">Email (optional)</label>
+                    <input id="g-email" class="input" name="email" type="email" />
+                    <span class="field__error" data-error-for="email"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="g-area" data-i18n="guide_area">Which places can you guide?</label>
+                    <input id="g-area" class="input" name="area" type="text" required placeholder="e.g. Temples + Water places" />
+                    <span class="field__error" data-error-for="area"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="g-lang" data-i18n="guide_lang">Language</label>
+                    <select id="g-lang" class="input" name="language" required>
+                      <option value="en">English</option>
+                      <option value="hi">Hindi</option>
+                      <option value="both">English + Hindi</option>
+                    </select>
+                    <span class="field__error" data-error-for="language"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="g-notes" data-i18n="guide_notes">Notes (optional)</label>
+                    <textarea id="g-notes" class="textarea" name="notes" rows="4"></textarea>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn btn--primary" type="submit" data-i18n="guide_submit">Submit Registration</button>
+                  <button class="btn btn--ghost" type="button" id="guide-reset" data-i18n="guide_reset">Clear Demo Data</button>
+                </div>
+                <p class="fineprint" data-i18n="guide_fineprint">
+                  Privacy note: This demo stores registrations only on this device using `localStorage`.
+                </p>
+              </form>
+            </div>
+
+            <div class="card card--side">
+              <div class="side-head">
+                <h3 class="side-title" data-i18n="guide_saved_title">Saved Registrations</h3>
+                <div class="side-actions">
+                  <button class="btn btn--mini" type="button" id="guide-download" data-i18n="guide_download">Download CSV</button>
+                </div>
+              </div>
+              <div id="guide-list" class="guide-list" aria-live="polite"></div>
+              <div class="empty empty--small" id="guide-empty">
+                <p data-i18n="guide_empty">No saved registrations yet. Submit the form to see them here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__col">
+          <div class="footer__brand" data-i18n="footer_brand">Bela Village Visitor Guide</div>
+          <div class="footer__small" data-i18n="footer_small">
+            Built for tourists visiting Bela village. You can update place coordinates and names in `data.js`.
+          </div>
+        </div>
+        <div class="footer__col">
+          <div class="footer__small">
+            <span data-i18n="footer_links_note">Quick links:</span>
+          </div>
+          <div class="footer__links">
+            <a href="#places" data-i18n="nav_places">Places</a>
+            <a href="#map" data-i18n="nav_map">Map</a>
+            <a href="#shopkeepers" data-i18n="nav_shopkeepers">Shopkeepers</a>
+            <a href="#guide" data-i18n="nav_guide">Register Guide</a>
+            <a href="#upload-photos" data-i18n="nav_upload_photos">Upload Photos</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer__bottom">
+        <span>© <span id="year"></span> Bela Village</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span data-i18n="footer_demo">Demo website (no backend).</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <div id="place-media-modal" class="modal" aria-hidden="true" hidden>
+      <div class="modal__backdrop" data-modal-close="true" aria-hidden="true"></div>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="place-media-title">
+        <div class="modal__top">
+          <div>
+            <div class="modal__kicker">Media</div>
+            <h3 class="modal__title" id="place-media-title">Poonri Taalab</h3>
+          </div>
+          <button class="modal__close" type="button" data-modal-close="true" aria-label="Close">×</button>
+        </div>
+        <div class="modal__body">
+          <img id="place-media-img" class="modal__img" alt="" src="" />
+          <p id="place-media-desc" class="modal__desc"></p>
+        </div>
+        <div class="modal__bottom">
+          <button class="btn btn--ghost btn--mini" type="button" data-modal-close="true">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Small helper for placeholder translation.
+      window.__applyI18nPlaceholders = function (key, value) {
+        const el = document.querySelector('[data-i18n-placeholder="' + key + '"]');
+        if (el) el.setAttribute('placeholder', value);
+      };
+    </script>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+  </body>
+</html>
+
